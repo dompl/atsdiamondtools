@@ -123,3 +123,18 @@ Playwright at 390px and 1280px:
 ## Out of scope
 
 Paul-facing report, email digests, session replay of our own, A/B testing, changes to GA4.
+
+## Build notes (2026-11-10, staging)
+
+Changes from the design above, made during the build:
+
+- **Beacon endpoint** is `?wc-ajax=ats_wns` (`WC_AJAX::get_endpoint`, hook `wc_ajax_ats_wns`) rather than a REST route, so the WooCommerce session (and therefore the sid) is loaded. Returns 204; 30 beacons per sid per 10 minutes.
+- **Leaving the page** is detected on `pagehide` *and* `visibilitychange → hidden` (iPhone Safari often skips `pagehide`), once per page. A tab switch can therefore log a `field_last`/`exit_page` for someone who later orders; the report excludes any sid with `order_placed`.
+- **`field_last.value`** holds seconds on the checkout page.
+- **`client_error`** is only logged for payment-box messages (card fields). WooCommerce notices are already logged server-side as `checkout_error`; on the page they only tag the Clarity recording (`ats_checkout_error`).
+- **`payment_failed.detail`** is the gateway id plus the newest order note that is not WooCommerce housekeeping (status changed, email, stock).
+- **Abandoned baskets** = sids with a `cart_add`, no `order_placed`, and no activity for 1 hour (not 48h), latest 100.
+- **Clarity ID** is saved on the report page (option `ats_wns_clarity_id`); saving purges the WP Rocket cache.
+- **Testing headless Chromium**: keepalive beacons sent while a page unloads carry the browser's real UA (`HeadlessChrome`), which the bot filter drops. Launch with `--user-agent=…` to test.
+
+Tested on staging at 390px and 1280px: consent declined (server rows only, no clarity.ms), accepted (browser rows, Clarity loads), Googlebot UA (no rows), checkout validation errors, order placed once across processing→completed, payment failed with gateway note, 90-day purge, report render.
