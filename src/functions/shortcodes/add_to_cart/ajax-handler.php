@@ -246,6 +246,8 @@ function ats_get_cart_items_html( $cart_items ) {
     }
 
     ob_start();
+    // Free-delivery bar and Christmas dates line (mu-plugins; render nothing if absent or not applicable).
+    do_action( 'ats_mini_cart_before_items' );
     ?>
     <div class="rfs-ref-mini-cart-items-list js-mini-cart-items-list space-y-4">
         <?php foreach ( $cart_items as $item ) : ?>
