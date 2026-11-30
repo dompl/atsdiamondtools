@@ -53,7 +53,7 @@ function ats_search_synonyms() {
 
 /**
  * Brands we do not stock but people search for. The search shows our own
- * products of that type and says plainly that we do not sell the brand.
+ * products of that type and says "Looking for <brand>? Try our own range" (Paul, 30 Nov).
  * Words here must be true of the catalogue (checked: no product mentions them).
  */
 function ats_search_brand_redirects() {
@@ -348,7 +348,7 @@ add_action(
 		$m = '';
 		if ( ! empty( $i['brand'] ) ) {
 			$b = ats_search_brand_redirects();
-			$m = 'We do not sell ' . ( $b[ $i['brand'] ]['label'] ?? ucfirst( $i['brand'] ) ) . ' products. Here are our own tile cutting blades.';
+			$m = 'Looking for ' . ( $b[ $i['brand'] ]['label'] ?? ucfirst( $i['brand'] ) ) . '? Try our own range.';
 		} elseif ( 'without_size' === $i['mode'] ) {
 			$m = 'We have no exact match for ' . implode( ', ', $i['sizes'] ) . ', so these are the closest products. Open one to see the sizes it comes in, or call 0203 130 1720.';
 		} elseif ( 'any_word' === $i['mode'] ) {
