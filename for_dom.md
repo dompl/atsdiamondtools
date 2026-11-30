@@ -2,17 +2,14 @@
 
 Everything waiting on Dom rather than on code. Newest first; each section says exactly what to do.
 
-## Batch 2 (trust, mobile, checkout, search) ready for your go (30 November)
-Built and tested on staging, branch `sales-recovery-batch2`, nothing pushed, prod untouched. Deploy kit: /var/www/vhosts/rfsdev.co.uk/private/ats-sales-investigation/batch2-prod/ (run `bash deploy-prod.sh dry` first, then `bash deploy-prod.sh`; add `ATS_B2_REVIEW_EMAIL=1` to switch on the review-request email). Needs from you:
-- Say go for prod (it is an rsync of 8 theme files plus one setting).
-- Held review: memory says comment 172808 (product 167012) is waiting in moderation on prod. I was not allowed to read prod, so please open WooCommerce > Products > Reviews (or Comments, Pending) and approve it if it is genuine. Not approved by me.
-- Review-request email: say yes to switching it on (it only emails customers 12 days after an order is completed, forward only).
-- Trust strip: it shows tracked and signed for delivery, 14 day returns, UK based in Kent, secure payments. If you want "Trading since 2012" added, confirm the year with Paul (only a customer quote on the About page says it).
-- Search: "Rubi" now shows our tile blades with the line "We do not sell Rubi products". Confirm you are happy with that wording. Exit-intent pop-up still says free postage over 100 pounds with code free24, which clashes with the delivery rule: decide whether to retire it.
-- Express pay buttons (Apple/Google Pay) cannot be rendered in a headless browser: please tap through checkout once on a real phone after deploy (do not complete payment).
+## Batch 2 (trust, mobile, checkout, search): go for prod, Rubi wording waits on Paul (30 November)
+Built and tested on staging (theme branch sales-recovery-batch2, c404808). Deploy kit: /var/www/vhosts/rfsdev.co.uk/private/ats-sales-investigation/batch2-prod/ (deploy-prod.sh dry first, rollback-prod.sh). Say "put batch 2 live". Settled 30 Nov: review request email already active on prod; review 172808 already approved and showing; exit pop-up (FREE24 over £100) switched off on prod via mu-plugin ats-exit-popup-off.php (delete it to bring it back). Waiting: Gmail draft "Website search: other brands like Rubi" to Paul (send it; the "We do not sell Rubi products" line goes live only after he answers). After deploy, tap through checkout once on a real phone to see Apple/Google Pay.
 
-## Free delivery amount and M14 price: two calls (30 November)
-(1) The live shop gives free UK delivery from £200 ex VAT (WooCommerce rule, and the basket bar says £200), but the Delivery page says "over £175 net". Customers between £175 and £200 are charged when the page says free. Pick one figure (or ask Paul in the findings email) and I fix the page or the rule. (2) The merged M14 to Hex Adapter keeps £12.10 (the hidden copy was £11.00). Say if it should be £11.00.
+## M14 adapter price (30 November)
+The merged M14 to Hex Adapter keeps £12.10 (the hidden copy was £11.00). Say if it should be £11.00.
+
+## Free delivery amount (30 November, settled 30 November)
+Dom: free delivery is £200 ex VAT. Delivery page (prod + staging) and the images profile now say £200; the shop rule was already £200. Backup prod ai-backups/delivery-200-20261130. The "£175 or £200?" draft to Paul was binned.
 
 ## SEO batch 1 live (30 November, settled 30 November)
 Live on prod 30 Nov: 56 redirects, 85 titles/metas, homepage H1, thin pages noindexed, M14 duplicate merged. Verified on the live site. Backup ai-backups/seo-batch1-20261130-1642; undo `bash /var/www/vhosts/rfsdev.co.uk/private/ats-sales-investigation/batch1-prod/rollback-prod.sh seo-batch1-20261130-1642`.
