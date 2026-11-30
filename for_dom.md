@@ -2,11 +2,14 @@
 
 Everything waiting on Dom rather than on code. Newest first; each section says exactly what to do.
 
-## Batch 2 (trust, mobile, checkout, search): go for prod, Rubi wording waits on Paul (30 November)
-Built and tested on staging (theme branch sales-recovery-batch2, c404808). Deploy kit: /var/www/vhosts/rfsdev.co.uk/private/ats-sales-investigation/batch2-prod/ (deploy-prod.sh dry first, rollback-prod.sh). Say "put batch 2 live". Settled 30 Nov: review request email already active on prod; review 172808 already approved and showing; exit pop-up (FREE24 over £100) switched off on prod via mu-plugin ats-exit-popup-off.php (delete it to bring it back). Waiting: Gmail draft "Website search: other brands like Rubi" to Paul (send it; the "We do not sell Rubi products" line goes live only after he answers). After deploy, tap through checkout once on a real phone to see Apple/Google Pay.
+## Findings email to Paul: send the Gmail draft (30 November)
+Gmail draft "Your website: the last 8 days, what's live and what's next" to Paul: findings, everything live, Black Friday numbers, Google Ads, what to expect and when, what's next, his questions (FREE24 pop-up, trading-since year) and recommendations (Google Business Profile, small-order postage). Read it and send.
 
-## M14 adapter price (30 November)
-The merged M14 to Hex Adapter keeps £12.10 (the hidden copy was £11.00). Say if it should be £11.00.
+## Batches 2 and 3 live (30 November, settled 30 November)
+You ran both at 20:32 and 20:33. Verified live: trust strip, Rubi line "Looking for Rubi? Try our own range" (Paul's wording), 4 new categories, guides, blog page, address fields shown, review email active. M14 stays £12.10 (Paul). Backups ai-backups/seo-batch2-20261130-2032 and seo-batch3-20261130-2033; undo with each kit's rollback-prod.sh. Still to do: tap through checkout once on a phone (do not pay) to check Apple Pay and Google Pay.
+
+## Code pushed (30 November, settled 30 November)
+Theme master pushed to GitHub (batch 2, header/checkout fixes, specs). ats-ai-portal, rfs-ai-seo and brevo redesign branches pushed, not merged. red-frog-video, ats-trade-outreach and the API portal have no GitHub remote, so they are committed locally only. Google Ads D-U-N-S item removed: ads back on since 24 Nov at £17 a day.
 
 ## Free delivery amount (30 November, settled 30 November)
 Dom: free delivery is £200 ex VAT. Delivery page (prod + staging) and the images profile now say £200; the shop rule was already £200. Backup prod ai-backups/delivery-200-20261130. The "£175 or £200?" draft to Paul was binned.
@@ -62,14 +65,6 @@ Settled: Dom chose x10 and asked Claude to create it. Key 39 "ATS Video" on clie
 ## Returns and terms: legal call on the refund wording, then OK to go live (21 November, draft to Paul 23 November)
 
 Paul's 19 November reply asked to remove "or of you showing us proof that you have sent it, whichever is sooner" and "or develops a fault". Both are removed from the staging Returns page; the Terms page (section 7) still has the proof wording, so the two pages disagree. The proof wording is the law for consumers (Consumer Contracts Regulations 2013, reg 34(5)), and reg 34(13) writes it into the contract whatever the page says. A reply asking Paul to choose (keep the line or remove it) is drafted in Gmail (23 November), waiting to be sent. When he answers, set both pages to match his choice and say OK to put the Returns page and new Terms live (prod has no Returns page and still has the September Terms).
-
-## Google Ads paused: enter Paul's D-U-N-S details when he replies (19 November)
-
-Google paused Ads account 252-130-3207 on 19 November because advertiser verification is incomplete. The email asking Paul for the details ("Google Ads paused: I need your D-U-N-S number") went to him on 19 November. When he replies, open https://ads.google.com/aw/policy/account (Admin > Policy > Account), Start task on "Provide your Dun & Bradstreet info", and enter the name, address and number exactly as on his D&B record. Only an account admin can do this. Google allows 3 tries before it switches to asking for company documents, and says review takes up to 5 working days.
-
-## Commit and push the theme repo (12 November)
-
-The theme repo (dompl/atsdiamondtools) has two uncommitted edits, both already live on prod and staging since 7 and 9 November: `src/header.php` (the `ats_head_start` hook the cookie banner needs) and `src/woocommerce/checkout/form-checkout.php` (the checkout "Log in" popup fix). There are also 5 local commits not pushed (specs plus the mini-cart hook, ce26249). The Bugpot team's automatic fixing stays off for ATS until these are in. Say "commit and push the theme" and it is done. Pushing runs no GitHub jobs (this repo has no workflows).
 
 ## Cookie banner: waiting on Paul's written sign-off (12 November)
 
