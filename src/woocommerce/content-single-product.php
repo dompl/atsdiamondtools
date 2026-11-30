@@ -75,9 +75,12 @@ $product_id = $product->get_id();
                             </div>
 
                             <!-- Reviews (Star Rating) -->
+                            <?php $ats_stars = ats_get_star_rating_html( $product->get_average_rating(), $product->get_review_count() ); ?>
+                            <?php if ( '' !== $ats_stars ) : ?>
                             <div class="flex items-center gap-2 mb-2">
-                                <?php echo ats_get_star_rating_html( $product->get_average_rating(), $product->get_review_count() ); ?>
+                                <?php echo $ats_stars; ?>
                             </div>
+                            <?php endif; ?>
 
                             <!-- Short Description -->
                             <div class="text-sm text-gray-600 prose prose-sm max-w-none">
@@ -216,6 +219,11 @@ $product_id = $product->get_id();
                             <div class="ats-product-form">
                                 <?php woocommerce_template_single_add_to_cart(); ?>
                             </div>
+                            <?php
+                            if ( function_exists( 'ats_render_trust_strip' ) ) {
+                                ats_render_trust_strip();
+                            }
+                            ?>
 
                         </div>
                     </div>

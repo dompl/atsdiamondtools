@@ -164,6 +164,10 @@ if ( !function_exists( 'ats_get_product_price_html' ) ) {
  */
 if ( !function_exists( 'ats_get_star_rating_html' ) ) {
     function ats_get_star_rating_html( $rating, $count ) {
+        // Show no stars until the product has at least one approved review.
+        if ( (int) $count < 1 || (float) $rating <= 0 ) {
+            return '';
+        }
         $full_stars  = floor( $rating );
         $half_star   = ( $rating - $full_stars ) >= 0.5;
         $empty_stars = 5 - $full_stars - ( $half_star ? 1 : 0 );
@@ -251,7 +255,7 @@ if ( !function_exists( 'ats_render_product_card' ) ) {
 			</a>
 		</h3>
 
-		<div class="rfs-ref-product-rating mb-4">
+		<div class="rfs-ref-product-rating<?php echo '' === $rating_html ? '' : ' mb-4'; ?>">
 			<?php echo $rating_html; ?>
 		</div>
 
@@ -344,7 +348,7 @@ if ( !function_exists( 'ats_render_product_list' ) ) {
 					</a>
 				</h3>
 
-				<div class="rfs-ref-product-list-rating mb-2 lg:mb-4 scale-90 lg:scale-100 origin-left">
+				<div class="rfs-ref-product-list-rating<?php echo '' === $rating_html ? '' : ' mb-2 lg:mb-4 scale-90 lg:scale-100 origin-left'; ?>">
 					<?php echo $rating_html; ?>
 				</div>
 			</div>
@@ -435,7 +439,7 @@ if ( !function_exists( 'ats_render_product_compact' ) ) {
 					</a>
 				</h3>
 
-				<div class="rfs-ref-product-compact-rating mb-1 lg:mb-2 scale-75 lg:scale-90 origin-left">
+				<div class="rfs-ref-product-compact-rating<?php echo '' === $rating_html ? '' : ' mb-1 lg:mb-2 scale-75 lg:scale-90 origin-left'; ?>">
 					<?php echo $rating_html; ?>
 				</div>
 			</div>

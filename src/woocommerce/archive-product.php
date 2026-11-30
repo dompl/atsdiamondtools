@@ -448,6 +448,8 @@ if ( $products_per_page <= 0 ) {
 						</svg>
 					</div>
 
+					<?php do_action( 'ats_search_notice' ); ?>
+
 					<!-- Products Grid: 4 columns on desktop, 2 on tablet, 1 on mobile, centered -->
 					<div class="rfs-ref-products-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 justify-items-center gap-3">
 						<?php
@@ -461,6 +463,7 @@ if ( $products_per_page <= 0 ) {
 							?>
 							<div class="rfs-ref-no-products col-span-full text-center py-16">
 								<p class="text-gray-600 text-lg"><?php esc_html_e( 'No products found.', 'skylinewp-dev-child' ); ?></p>
+								<?php do_action( 'ats_search_empty_state' ); ?>
 							</div>
 							<?php
 						}
