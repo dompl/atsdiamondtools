@@ -5,6 +5,7 @@
         <meta charset="<?php bloginfo( 'charset' ); ?>" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link href="//www.googletagmanager.com" rel="dns-prefetch">
+        <?php do_action( 'ats_head_start' ); // Cookie consent defaults; must run before any tracking tag. ?>
         <?php
         // Suppress all marketing/analytics tags for logged-in staff (internal traffic).
         $ats_tracking_excluded = function_exists( 'ats_ga4_is_excluded_user' ) && ats_ga4_is_excluded_user();

@@ -120,7 +120,7 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
 						</div>
 						<!-- Modal body -->
 						<div class="p-4 md:p-5">
-							<form class="rfs-ref-checkout-login-form space-y-4" method="post" action="<?php echo esc_url( wp_login_url( wc_get_checkout_url() ) ); ?>">
+							<form class="rfs-ref-checkout-login-form space-y-4" method="post" action="<?php echo esc_url( wc_get_checkout_url() ); ?>">
 
 								<div class="rfs-ref-login-messages"></div>
 
