@@ -2,6 +2,12 @@
 
 Everything waiting on Dom rather than on code. Newest first; each section says exactly what to do.
 
+## Visitor journeys tracker: go for production? (30 November)
+Built and tested on staging: WooCommerce > Visitor journeys (timeline of each visit that did not buy, the likely reason, funnel by device and source, this week vs last, weekly reports, CSV). No screen recording; only visitors who accept analytics cookies. Monday 07:00 summary emails you (live site only).
+- To go live: `bash /var/www/vhosts/rfsdev.co.uk/private/ats-sales-investigation/journey-prod/deploy-prod.sh dry`, then the same without `dry`. It backs up the current mu-plugin, copies 1.1.0, creates the tables, clears WP Rocket. Rollback: `bash rollback-prod.sh journeys-<stamp>` (name printed at the end).
+- Code is on branch `journey-tracker` (not merged). It adds a `mu-plugins/` folder to the theme repo: do not merge it before checking `gulp dist` would not copy that folder into the theme.
+- Staging has 9 test visits tagged `jt-...-r1` and test order 198236 (cancelled, in the bin). Fine to leave.
+
 ## Facebook plan, TikTok videos and the £25 Google Ads ask (30 November)
 In the same Gmail draft to Paul (now 10 sections). Nothing changed on ads; these wait on Paul's reply, then you:
 - **Google Ads:** if Paul replies "yes", raise "ATS Shopping - Proven Sellers" to £25/day. Check return weekly; step back to £17 if under £4 per £1.
