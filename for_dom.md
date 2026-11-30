@@ -11,6 +11,9 @@ You ran both at 20:32 and 20:33. Verified live: trust strip, Rubi line "Looking 
 ## Code pushed (30 November, settled 30 November)
 Theme master pushed to GitHub (batch 2, header/checkout fixes, specs). ats-ai-portal, rfs-ai-seo and brevo redesign branches pushed, not merged. red-frog-video, ats-trade-outreach and the API portal have no GitHub remote, so they are committed locally only. Google Ads D-U-N-S item removed: ads back on since 24 Nov at £17 a day.
 
+## Social images live and Paul told (28 November, settled 30 November)
+Live on prod 30 Nov (backup ai-backups/rf-video-images-20261130); the images email went to Paul 30 Nov and he replied. Price per image is set on key 40 in the portal if it needs changing.
+
 ## Free delivery amount (30 November, settled 30 November)
 Dom: free delivery is £200 ex VAT. Delivery page (prod + staging) and the images profile now say £200; the shop rule was already £200. Backup prod ai-backups/delivery-200-20261130. The "£175 or £200?" draft to Paul was binned.
 
@@ -28,12 +31,6 @@ The tool is built and tested on staging only (plugin `ats-trade-outreach`, branc
 - Paul's agreement before he is shown anything. Then add `ATS_OUTREACH_LIVE_SENDING` to prod wp-config only, and take Paul off the deny list.
 - A short real-key test run: Companies House and Google responses and a real mailbox (reading replies) are only tested against sample data so far.
 Staging also has ATS_OUTREACH_ENABLED in wp-config and a 2-line nav filter in the ats-ai-portal plugin (uncommitted there).
-
-## Review social images on staging, then decide on prod (28 November)
-Built on staging only: Make images, All images and About your business, inside the AI Video page. Portal side is live (new worker api-portal-social, key pk 40 with markup 30, backup in portal backups/social-20261128-1434). Decide: (1) price, a one-image AI-background post cost Paul about 1.41 pounds and a site read about 1.06 (markup 30 as asked, change on the key if too high); (2) whether to roll the plugin and key to prod. Both repos are on branch social-images, not pushed.
-
-## Images email to Paul: send the Gmail draft (30 November)
-The images add-on is live on prod since 30 Nov (red-frog-video social-images files + key 40 sealed, backup ai-backups/rf-video-images-20261130). The Gmail draft "New: social media images on your website" to Paul is now true; send it when ready.
 
 ## ATS AI redesign (Bugpot look): check staging, then OK to go live (27 November)
 All ATS AI admin screens restyled on staging only: light Bugpot look, wave header band, "Menu" dropdown, full width. Screenshots in /var/www/vhosts/rfsdev.co.uk/private/ats-ai-redesign-shots/. Say "put the AI redesign live" to copy these together (plugins folder): ats-ai-portal assets/admin.css, tour.css, nav.css, nav.js, wave.html, src/AdminPage.php; rfs-ai-seo admin/css/admin.css; brevo-campaign-generator admin/css/bcg-admin.css, admin/views/partials/plugin-header.php, partials/wave.html. Backups in private/ats-ai-redesign-backup-20261127.
