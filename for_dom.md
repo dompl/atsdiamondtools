@@ -2,6 +2,15 @@
 
 Everything waiting on Dom rather than on code. Newest first; each section says exactly what to do.
 
+## Facebook plan, TikTok videos and the £25 Google Ads ask (30 November)
+In the same Gmail draft to Paul (now 10 sections). Nothing changed on ads; these wait on Paul's reply, then you:
+- **Google Ads:** if Paul replies "yes", raise "ATS Shopping - Proven Sellers" to £25/day. Check return weekly; step back to £17 if under £4 per £1.
+- **Facebook ads:** Paul picks £3/day retargeting (past visitors only) or pause. Prospecting off either way. You change it in Ads Manager.
+- **Plan page:** https://atsdiamondtools.rfsdev.co.uk/plans/facebook-plan-r8v3kw/ (PIN in the email draft; staging, noindex, cookie 30 days). 56 daily posts 1 Dec-25 Jan + 112 images, advice tab, 8 TikTok/Reels videos, zips. Assets served gated from private/ats-fb-plan/out. Cost £0 (HTML renders, no AI images, Paul's wallet untouched).
+- **Prod copy (optional):** kit + steps in private/ats-fb-plan/prod-kit/README.md. Not deployed.
+- **TikTok:** Paul opens the account himself; when he sends the username, add the TikTok link to the footer.
+- UTM: facebook/social/fb-plan-w1..w8, tiktok/social/tiktok-v1..v8. Read in GA4 Traffic acquisition.
+
 ## Findings email to Paul: send the Gmail draft (30 November)
 Gmail draft "Your website: the last 8 days, what's live and what's next" to Paul: findings, everything live, Black Friday numbers, Google Ads, what to expect and when, what's next, his questions (FREE24 pop-up, trading-since year) and recommendations (Google Business Profile, small-order postage). Read it and send.
 
