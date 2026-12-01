@@ -2,6 +2,9 @@
 
 Everything waiting on Dom rather than on code. Newest first; each section says exactly what to do.
 
+## Tell Paul about the privacy policy change (1 December)
+Added "Our own visit statistics" to the Privacy Statement & Cookie Notice on live and staging (for the visitor journeys tracker): what is recorded, nothing typed or screen, kept 90 days on ATS's site only, may link to an order, consent and the Cookie settings link, cookie ats_jid (30 min) and session storage ats_jq. Backup ai-backups/privacy-journeys-20261201. Tell Paul what changed and why when you're ready.
+
 ## Visitor journeys tracker: go for production? (30 November, settled 1 December)
 Deployed by Dom 1 Dec 08:13 (backup ai-backups/journeys-20261201-0813). Verified: plugin 1.1.0, 4 tables, script on pages, weekly report cron Mon 7 Dec 07:00. Undo: journey-prod/rollback-prod.sh.
 Built and tested on staging: WooCommerce > Visitor journeys (timeline of each visit that did not buy, the likely reason, funnel by device and source, this week vs last, weekly reports, CSV). No screen recording; only visitors who accept analytics cookies. Monday 07:00 summary emails you (live site only).
