@@ -22,7 +22,7 @@ In the same Gmail draft to Paul (now 10 sections). Nothing changed on ads; these
 - UTM: facebook/social/fb-plan-w1..w8, tiktok/social/tiktok-v1..v8. Read in GA4 Traffic acquisition.
 
 ## Findings email to Paul: send the Gmail draft (30 November)
-Gmail draft "Your website: the last 8 days, what's live and what's next" to Paul: findings, everything live, Black Friday numbers, Google Ads, what to expect and when, what's next, his questions (FREE24 pop-up, trading-since year) and recommendations (Google Business Profile, small-order postage). Read it and send.
+Gmail draft "Your website: the last two weeks, what's live and what's next" (replaces the 8 days one) to Paul: findings, everything live, Black Friday numbers, Google Ads, what to expect and when, what's next, his questions (FREE24 pop-up, trading-since year) and recommendations (Google Business Profile, small-order postage). Read it and send.
 
 ## Batches 2 and 3 live (30 November, settled 30 November)
 You ran both at 20:32 and 20:33. Verified live: trust strip, Rubi line "Looking for Rubi? Try our own range" (Paul's wording), 4 new categories, guides, blog page, address fields shown, review email active. M14 stays £12.10 (Paul). Backups ai-backups/seo-batch2-20261130-2032 and seo-batch3-20261130-2033; undo with each kit's rollback-prod.sh. Still to do: tap through checkout once on a phone (do not pay) to check Apple Pay and Google Pay.
