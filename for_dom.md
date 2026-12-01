@@ -2,6 +2,9 @@
 
 Everything waiting on Dom rather than on code. Newest first; each section says exactly what to do.
 
+## Ask Paul to have bounced emails resent (1 December)
+Paul's "inbox full" was really bounces: frogserver greylisting (5 min, server-wide) was turning away senders that retry from changing IPs (Coremail supplier "Re: December Order" 30 Nov, SendGrid, 75 rejections on 1 Dec). Turned OFF for atsdiamondtools.co.uk only, 1 Dec 15:00 (`plesk bin grey_listing --update-domain atsdiamondtools.co.uk -status off`; undo with `-status on`). Mailbox itself is 4.3 of 25 GB. Tell Paul to ask anyone whose email came back to resend. Separately: the mail.atsdiamondtools.co.uk mail certificate expired 19 Feb 2024, worth renewing.
+
 ## Tell Paul about the privacy policy change (1 December)
 Added "Our own visit statistics" to the Privacy Statement & Cookie Notice on live and staging (for the visitor journeys tracker): what is recorded, nothing typed or screen, kept 90 days on ATS's site only, may link to an order, consent and the Cookie settings link, cookie ats_jid (30 min) and session storage ats_jq. Backup ai-backups/privacy-journeys-20261201. Tell Paul what changed and why when you're ready.
 
